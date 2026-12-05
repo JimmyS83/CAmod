@@ -4658,6 +4658,7 @@ MORT.Chem:
 CSCR:
 	Inherits: ^Cyborg
 	Inherits@ScrinUnitPalette: ^ScrinUnitPalette
+	Inherits@ScrinGroundTargetable: ^ScrinGroundTargetable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@InfiltratorStolenTech: ^InfiltratorStolenTech
 	Buildable:
@@ -4803,6 +4804,8 @@ CMSR:
 	DetectCloaked:
 		DetectionTypes: Cloak, AirCloak
 		Range: 5c0
+	Targetable@Commissar:
+		TargetTypes: Commissar
 	Encyclopedia:
 		Category: Soviets/Infantry
 

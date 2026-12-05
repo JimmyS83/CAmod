@@ -625,9 +625,9 @@ CorrupterSpew:
 	ReloadDelay: 100
 	Burst: 30
 	BurstDelays: 3
-	Range: 7c0
+	Range: 7c512
 	Projectile: Bullet
-		Speed: 110
+		Speed: 160
 		TrailImage: tibspew1
 		Image: tibspew2
 		LaunchAngle: 62
@@ -645,7 +645,7 @@ CorrupterSpew:
 			Wood: 125
 			Light: 90
 			Heavy: 30
-			Concrete: 30
+			Concrete: 75
 			Brick: 5
 	Warhead@2Smu: LeaveSmudge
 		SmudgeType: Scorch-NoFlame
@@ -677,6 +677,7 @@ CorrupterSpewCharged:
 			Concrete: 0
 			Light: 0
 			Heavy: 0
+			Brick: 0
 	Warhead@1Dam: SpreadDamage
 		DamageTypes: Prone50Percent, TriggerProne, RadiationDeath
 
@@ -684,15 +685,31 @@ CorrupterExplode:
 	Inherits: UnitExplodeIraqTank
 	Warhead@1Dam_impact: SpreadDamage
 		Damage: 1000
+		ValidRelationships: Enemy, Neutral
 	Warhead@4Dam_areanuke1: SpreadDamage
 		Damage: 500
+		ValidRelationships: Enemy, Neutral
+	Warhead@HealImpact: SpreadDamage
+		Spread: 1c0
+		Falloff: 368, 135, 50, 18, 0
+		Damage: -1000
+		ValidTargets: Scrin
+		ValidRelationships: Ally
+	Warhead@HealArea: SpreadDamage
+		Spread: 1c0
+		Falloff: 600, 400, 250, 150, 0
+		Damage: -500
+		Delay: 5
+		ValidTargets: Scrin
+		ValidRelationships: Ally
 	Warhead@3Eff_impact: CreateEffect
 		Explosions: med_chem
 		ExplosionPalette: tdeffect
 		ImpactSounds: vtoxcona.aud, vtoxconb.aud, vtoxconc.aud
 	-Warhead@6Eff_areanuke1:
+	-Warhead@18Radio:
 	Warhead@Shrap: FireShrapnel
-		Weapon: ChemDebris
+		Weapon: CorrupterExplodeDebris
 		Amount: 5
 		AimChance: 0
 		ValidTargets: Ground, Water, Infantry, Vehicle
@@ -1961,7 +1978,7 @@ LeecherBeam:
 			Light: 50
 			Wood: 60
 			Heavy: 15
-			Concrete: 15
+			Concrete: 35
 			Brick: 5
 	Warhead@DRAIN: GrantExternalConditionCA
 		Range: 1c512
@@ -1974,13 +1991,13 @@ LeecherBeam:
 		Image: leechhitlg
 		Inaccuracy: 256
 
-LeecherOrbHeal:
-	ReloadDelay: 25
+LeecherOrb:
+	ReloadDelay: 5
 	Range: 1c0
 	Projectile: InstantHit
 	Warhead@1Dam: SpreadDamage
 		Spread: 1c768
-		Damage: -1650
+		Damage: -330
 		Falloff: 100, 100, 0
 		ValidTargets: Healable, Repairable
 		Versus:
@@ -1988,11 +2005,47 @@ LeecherOrbHeal:
 			Light: 75
 			Heavy: 100
 		ValidRelationships: Ally
+	Warhead@zaps: FireShrapnel
+		Weapon: CoalescenceZap
+		Amount: 1
+		AimChance: 100
+		AllowDirectHit: true
+		ThrowWithoutTarget: false
+		AimTargetStances: Enemy, Neutral
 
-LeecherOrbHealInit:
-	Inherits: LeecherOrbHeal
+LeecherOrbInit:
+	Inherits: LeecherOrb
 	ReloadDelay: 1500
 	Warhead@1Dam: SpreadDamage
+		Damage: -3300
+
+CoalescenceZap:
+	Inherits: LeecherBeam
+	Range: 3c512
+	ValidTargets: Infantry, Vehicle, Structure, Ship
+	Burst: 7
+	Projectile: PlasmaBeam
+		Duration: 6
+		Inaccuracy: 0
+		Colors: ee000006
+	Warhead@1Dam: SpreadDamage
+		Spread: 160
+		Damage: 150
+		Versus:
+			None: 100
+			Light: 100
+			Wood: 50
+			Heavy: 100
+			Concrete: 50
+		DamageTypes: TriggerProne, AtomizedDeath
+	Warhead@3Eff: CreateEffect
+		Image: leechhit
+		Inaccuracy: 128
+	Warhead@SLOW: GrantExternalConditionCA
+		Range: 0c768
+		Duration: 30
+		Condition: slowed
+		ValidTargets: Vehicle, Cyborg
 
 GreaterCoalescenceSpawner:
 	ReloadDelay: 999
@@ -2025,32 +2078,8 @@ GreaterCoalescence:
 		AimTargetStances: Enemy, Neutral
 
 GreaterCoalescenceZap:
-	Inherits: LeecherBeam
+	Inherits: CoalescenceZap
 	Range: 4c512
-	ValidTargets: Infantry, Vehicle, Structure, Ship
-	Burst: 7
-	Projectile: PlasmaBeam
-		Duration: 6
-		Inaccuracy: 0
-		Colors: ee000006
-	Warhead@1Dam: SpreadDamage
-		Spread: 160
-		Damage: 150
-		Versus:
-			None: 100
-			Light: 100
-			Wood: 50
-			Heavy: 100
-			Concrete: 50
-		DamageTypes: TriggerProne, AtomizedDeath
-	Warhead@3Eff: CreateEffect
-		Image: leechhit
-		Inaccuracy: 128
-	Warhead@SLOW: GrantExternalConditionCA
-		Range: 0c768
-		Duration: 30
-		Condition: slowed
-		ValidTargets: Vehicle, Cyborg
 
 TiberiumCoalescence:
 	Inherits: GreaterCoalescence
